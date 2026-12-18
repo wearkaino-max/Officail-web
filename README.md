@@ -531,6 +531,58 @@ section + section::before{content:"";position:absolute;left:10%;right:10%;top:0;
 .otp-row .lk[disabled]{opacity:.5;cursor:default;text-decoration:none}
 [data-theme=light] .band{background:linear-gradient(180deg,#f4f0e4,#e9e2cd)}
 .ladder .btn{background:#f8f6f0;color:#0f1a16;border-color:var(--gold)}
+
+/* ===== Wishlist + zoom ===== */
+.wl-btn{position:relative;font-size:1.15rem}
+.wl-btn i{position:absolute;top:-4px;right:-4px;min-width:18px;height:18px;border-radius:9px;padding:0 5px;background:var(--gold);color:#0f1a16;font:800 .68rem/18px var(--f2);font-style:normal;text-align:center}
+.wl-btn i:empty{display:none}
+.pic{cursor:zoom-in}
+.pic .wl{position:absolute;top:10px;right:10px;z-index:3;width:38px;height:38px;border-radius:50%;border:1px solid var(--gold);background:var(--bg);color:var(--ink);font-size:1.15rem;line-height:1;display:grid;place-items:center;cursor:pointer;transition:transform .2s,background .2s,color .2s}
+.pic .wl:hover{transform:scale(1.1)}
+.pic .wl[aria-pressed=true]{background:var(--gold);color:#0f1a16}
+.pic .zh{position:absolute;right:10px;bottom:10px;z-index:3;padding:5px 11px;border-radius:999px;border:1px solid var(--ln);background:var(--bg);color:var(--mu);font:600 .7rem var(--f2);letter-spacing:.04em;pointer-events:none;opacity:.9}
+.card.flash{animation:flash 1.6s ease}
+@keyframes flash{0%,60%{box-shadow:0 0 0 3px var(--gold),var(--shadow)}100%{box-shadow:none}}
+#zm{padding:0;width:min(94vw,900px);max-width:none;overflow:hidden}
+#zm .zt{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--ln)}
+#zm .zt h3{font-size:1.35rem}
+#zm .zt button.x{width:36px;height:36px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer;font-size:1rem}
+#zm-stage{position:relative;height:min(62vh,520px);overflow:hidden;touch-action:none;cursor:zoom-in;
+  background:radial-gradient(circle at 50% 45%,rgba(255,255,255,.22),transparent 60%),color-mix(in srgb,var(--c,#888) 22%,var(--sf2));color:var(--c)}
+#zm-stage.zoomed{cursor:grab}
+#zm-stage.drag{cursor:grabbing}
+#zm-inner{position:absolute;inset:0;display:grid;place-items:center;transform-origin:center;will-change:transform;user-select:none}
+#zm-inner svg{width:82%;height:auto;filter:drop-shadow(0 18px 22px rgba(0,0,0,.25))}
+#zm-inner img{width:100%;height:100%;object-fit:contain;pointer-events:none;-webkit-user-drag:none}
+#zm .zc{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 16px;border-top:1px solid var(--ln);flex-wrap:wrap}
+#zm .zc button{min-width:44px;height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--ink);font:700 1rem var(--f2);cursor:pointer}
+#zm .zc button:hover{background:var(--gold);color:#0f1a16}
+#zm .zc span{font:500 .78rem var(--f2);color:var(--mu)}
+#wl{padding:0;width:min(94vw,520px);overflow:hidden}
+#wl .in{padding:26px 24px 22px;max-height:86vh;overflow:auto}
+#wl h3{font-size:1.9rem}
+#wl .wl-sub{color:var(--mu);font-size:.9rem;margin:2px 0 12px}
+.wl-item{display:grid;grid-template-columns:78px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--ln)}
+.wl-th{width:78px;height:58px;border-radius:12px;display:grid;place-items:center;overflow:hidden;color:var(--c);background:color-mix(in srgb,var(--c) 22%,var(--sf2));border:1px solid var(--ln)}
+.wl-th svg{width:80%}.wl-th img{width:100%;height:100%;object-fit:cover}
+.wl-item b{display:block;font:700 .95rem var(--f2)}
+.wl-item small{color:var(--mu);font-size:.8rem}
+.wl-item .acts{display:flex;flex-direction:column;gap:6px;align-items:flex-end}
+.wl-item .acts button{font:600 .78rem var(--f2);border:1px solid var(--ln);background:transparent;color:var(--ink);border-radius:999px;padding:6px 12px;cursor:pointer}
+.wl-item .acts button:hover{border-color:var(--gold);background:var(--ac-soft)}
+.wl-empty{padding:30px 0 10px;text-align:center;color:var(--mu)}
+#wl .btn{width:100%;margin-top:14px}
+
+/* Search */
+.srch{position:relative;margin:4px 0 16px;max-width:560px}
+.srch input{width:100%;height:50px;border-radius:999px;border:1px solid var(--gold);background:var(--sf);color:var(--ink);font:500 .98rem var(--f2);padding:0 46px 0 46px;outline:none;-webkit-appearance:none;appearance:none}
+.srch input::-webkit-search-cancel-button{display:none}
+.srch input:focus{outline:2px solid var(--ac);outline-offset:2px}
+.srch .si{position:absolute;left:17px;top:50%;transform:translateY(-50%);font-size:.95rem;pointer-events:none}
+.srch button{position:absolute;right:8px;top:50%;transform:translateY(-50%);width:34px;height:34px;border-radius:50%;border:1px solid var(--ln);background:var(--bg);color:var(--ink);cursor:pointer}
+.srch button:hover{background:var(--gold);color:#0f1a16}
+.nosr{grid-column:1/-1;text-align:center;padding:34px 10px;color:var(--mu)}
+.nosr button{margin-top:12px}
 </style>
 </head>
 <body>
@@ -557,6 +609,8 @@ section + section::before{content:"";position:absolute;left:10%;right:10%;top:0;
       <a href="#faq">FAQ</a>
       <a href="#contact">Contact</a>
     </div>
+    <button class="tg" id="sr-open" type="button" aria-label="Search shoes">🔍</button>
+    <button class="tg wl-btn" id="wl-open" type="button" aria-label="Open wishlist">♡<i id="wl-n"></i></button>
     <button class="btn acct" id="acct" type="button">Sign in</button>
     <button class="tg" id="tg" aria-label="Switch to light mode" aria-pressed="true">☀</button>
     <a class="btn wa" id="navwa" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
@@ -607,6 +661,12 @@ section + section::before{content:"";position:absolute;left:10%;right:10%;top:0;
     <div class="wrap">
       <h2>The Showroom</h2>
       <p class="lead">Filter by silhouette or budget. Select your UK size on any card, then tap Buy on WhatsApp.</p>
+      <div class="srch" role="search">
+        <span class="si" aria-hidden="true">🔍</span>
+        <input id="q" type="search" list="q-list" inputmode="search" autocomplete="off" placeholder="Try “sneakers under 2000” or “loafer”…" aria-label="Search shoes" maxlength="40">
+        <button id="q-x" type="button" aria-label="Clear search" hidden>✕</button>
+        <datalist id="q-list"></datalist>
+      </div>
       <div class="flt" id="fc" role="group" aria-label="Filter by style"></div>
       <div class="flt" id="ft" role="group" aria-label="Filter by price"></div>
       <div class="row">
@@ -759,6 +819,26 @@ section + section::before{content:"";position:absolute;left:10%;right:10%;top:0;
   </div>
 </dialog>
 
+<dialog id="zm" aria-labelledby="zm-t">
+  <div class="zt"><h3 id="zm-t">Kainó</h3><button class="x" id="zm-x" type="button" aria-label="Close zoom">✕</button></div>
+  <div id="zm-stage"><div id="zm-inner"></div></div>
+  <div class="zc">
+    <button id="zm-out" type="button" aria-label="Zoom out">−</button>
+    <button id="zm-reset" type="button">Reset</button>
+    <button id="zm-in" type="button" aria-label="Zoom in">+</button>
+    <span>Double-tap, scroll or pinch to zoom · drag to move</span>
+  </div>
+</dialog>
+<dialog id="wl" aria-labelledby="wl-t">
+  <button class="au-x" id="wl-x" type="button" aria-label="Close wishlist">✕</button>
+  <div class="in">
+    <h3 id="wl-t">Your wishlist</h3>
+    <p class="wl-sub" id="wl-sub"></p>
+    <div id="wl-list"></div>
+    <button class="btn wa" id="wl-send" type="button">Send wishlist on WhatsApp</button>
+  </div>
+</dialog>
+
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -819,7 +899,7 @@ const shoe=t=>`<svg viewBox="0 0 200 100" fill="currentColor" aria-hidden="true"
 const wa=t=>`https://wa.me/${CFG.phone}?text=${encodeURIComponent(t)}`;
 const tier=[["All prices",0,1e9],["Under ₹1,000",0,999],["₹1,000 – ₹2,999",1000,2999],["₹3,000 & above",3000,1e9]];
 const cats=["All styles",...new Set(P.map(p=>p[2]))];
-let fc=0,ft=0,so=0;
+let fc=0,ft=0,so=0,qs="";
 
 const toast=m=>{
   const t=$("#toast");
@@ -842,6 +922,7 @@ const store={
 };
 const users=()=>store.get("kaino-users")||{};
 let me=store.get("kaino-me"); // mobile of signed-in user
+let W=store.get("kaino-wish");if(!Array.isArray(W))W=[];
 const mkCode=m=>{
   const a="ABCDEFGHJKLMNPQRSTUVWXYZ23456789";let r="";
   for(let i=0;i<4;i++)r+=a[Math.floor(Math.random()*a.length)];
@@ -854,15 +935,30 @@ const curUser=()=>me?users()[me]:null;
 function draw(){
   chips($("#fc"),cats,a=>a,()=>fc);
   chips($("#ft"),tier,a=>a[0],()=>ft);
-  const L=P.filter(p=>(!fc||p[2]==cats[fc])&&p[3]>=tier[ft][1]&&p[3]<=tier[ft][2]);
+  const SR=runSearch(qs);
+  const L=P.filter(p=>(!fc||p[2]==cats[fc])&&p[3]>=tier[ft][1]&&p[3]<=tier[ft][2]&&(!SR.active||SR.score.has(p[0])));
+  if(SR.active&&so==0)L.sort((a,b)=>SR.score.get(b[0])-SR.score.get(a[0]));
   if(so==1)L.sort((a,b)=>a[3]-b[3]);
   if(so==2)L.sort((a,b)=>b[3]-a[3]);
-  $("#cnt").textContent=L.length?`Showing ${L.length} ${L.length>1?"pairs":"pair"}`:"No pairs match this filter. Try another style or tier.";
+  const cnt=$("#cnt");
+  if(!L.length){
+    cnt.textContent=SR.active?"No pairs found for “"+qs+"”. Try another word, a price like “under 1500”, or clear the filters.":"No pairs match this filter. Try another style or tier.";
+  }else{
+    let m="Showing "+L.length+(L.length>1?" pairs":" pair");
+    if(SR.active){
+      if(SR.related)m="No exact match – showing "+L.length+" related "+(L.length>1?"pairs":"pair");
+      if(SR.fixes.length)m+=" · showing results for “"+SR.fixes.map(x=>x[1]).join(", ")+"” instead of “"+SR.fixes.map(x=>x[0]).join(", ")+"”";
+      if(SR.priceTxt)m+=" · "+SR.priceTxt;
+    }
+    cnt.textContent=m;
+  }
   $("#grid").innerHTML=L.map((p,i)=>{
     const disc=Math.round(100-p[3]/p[4]*100);
     return `<article class="card rv" style="--i:${i%6};--c:${p[5]}" data-n="${p[0]}" data-p="${p[3]}">
       <div class="pic">
         <span class="badge-disc">${disc}% OFF</span>
+        <button class="wl" data-wl type="button" aria-pressed="${W.includes(p[0])}" aria-label="${W.includes(p[0])?'Remove from':'Add to'} wishlist">${W.includes(p[0])?"♥":"♡"}</button>
+        <span class="zh">🔍 Tap to zoom</span>
         ${p.img?`<img src="${p.img}" alt="Kainó ${p[0]} ${p[2].toLowerCase()} in Chandigarh" loading="lazy">`:shoe(p[1])}
       </div>
       <div class="bd">
@@ -887,6 +983,8 @@ $("#so").onchange=e=>{so=+e.target.value;draw();};
 
 $("#grid").onclick=e=>{
   const card=e.target.closest(".card");if(!card)return;
+  if(e.target.closest("[data-wl]")){toggleWish(card.dataset.n);return;}
+  if(e.target.closest(".pic")){openZoom(card);return;}
   if(e.target.closest("[data-sg]")){const d=$("#sg");d.showModal?d.showModal():d.setAttribute("open","");return;}
   const s=e.target.closest(".sz button");
   if(s){card.querySelectorAll(".sz button").forEach(b=>b.setAttribute("aria-pressed",b==s));return;}
@@ -1006,6 +1104,222 @@ odGo.onclick=()=>{
   window.open(wa(msg),"_blank","noopener,noreferrer");
   closeOrder();toast("Order sent to WhatsApp. We'll confirm shortly.");
 };
+
+/* ===== Smart search: typo-tolerant, synonyms, price ranges ===== */
+const SYN=[
+  ["jutti","mojari","mojri","juti","punjabi","ethnic","traditional","desi","wedding","kolhapuri"],
+  ["slides","slide","chappal","chappals","slipper","slippers","sandal","sandals","flipflop","flip","flops","cloud"],
+  ["sneakers","trainers","canvas","casual","street","kicks"],
+  ["formal","office","derby","oxford","brogue","dress","business","leather"],
+  ["loafer","moccasin","slipon","penny"],
+  ["boots","chelsea","ankle","trail","hiking"],
+  ["sports","running","runner","gym","athletic","sprint"]
+];
+const STOP=new Set(["for","the","and","in","of","a","an","shoe","shoes","footwear","pair","pairs","men","mens","women","womens","kaino","kainó","best","show","me","want","need","buy","with","to"]);
+const stem=w=>w.replace(/(es|s)$/,m=>w.length>4?"":m);
+const lev=(a,b)=>{
+  if(Math.abs(a.length-b.length)>2)return 9;
+  const d=Array.from({length:a.length+1},(_,i)=>[i]);
+  for(let j=1;j<=b.length;j++)d[0][j]=j;
+  for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)
+    d[i][j]=Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1));
+  return d[a.length][b.length];
+};
+const maxDist=w=>w.length<=3?0:w.length<=5?1:2;
+const tok=t=>t.toLowerCase().replace(/[^a-z0-9ó\s]/g," ").split(/\s+/).filter(Boolean);
+let PT=null,VOC=null;
+function prep(){
+  if(PT)return;
+  PT=new Map(P.map(p=>[p[0],{t:tok(p[0]+" "+p[2]+" "+p[6]).map(stem)}]));
+  PT.forEach(o=>{o.s=o.t.join(" ");});
+  VOC=new Set();
+  PT.forEach(o=>o.t.forEach(w=>{if(w.length>=4)VOC.add(w);}));
+  SYN.forEach(g=>g.forEach(w=>{if(w.length>=4)VOC.add(stem(w));}));
+}
+const toNum=(n,k)=>{n=parseFloat(n.replace(/,/g,""));return k?n*1000:n;};
+function parsePrice(q){
+  let min=0,max=Infinity,txt="",hit=false,rest=q.toLowerCase().replace(/₹|\brs\.?(?=\s*\d)|\binr\b/g," ");
+  const N="(\\d[\\d,]*(?:\\.\\d+)?)\\s*(k)?";
+  let m;
+  if((m=rest.match(new RegExp("(?:between\\s+)?"+N+"\\s*(?:-|–|to|and)\\s*"+N)))){
+    const A=toNum(m[1],m[2]),B=toNum(m[3],m[4]);
+    min=Math.min(A,B);max=Math.max(A,B);hit=true;rest=rest.replace(m[0]," ");
+    txt="₹"+min.toLocaleString("en-IN")+" – ₹"+max.toLocaleString("en-IN");
+  }else if((m=rest.match(new RegExp("(?:under|below|less than|lesser than|upto|up to|within|max|maximum|<=?|not more than)\\s*"+N)))){
+    max=toNum(m[1],m[2]);hit=true;rest=rest.replace(m[0]," ");txt="under ₹"+max.toLocaleString("en-IN");
+  }else if((m=rest.match(new RegExp("(?:above|over|more than|greater than|from|min|minimum|starting|>=?|atleast|at least)\\s*"+N)))){
+    min=toNum(m[1],m[2]);hit=true;rest=rest.replace(m[0]," ");txt="₹"+min.toLocaleString("en-IN")+" & above";
+  }else if((m=rest.match(new RegExp("(^|\\s)"+N+"(?=\\s|$)")))&&toNum(m[2],m[3])>=100){
+    max=toNum(m[2],m[3]);hit=true;rest=rest.replace(m[0]," ");txt="up to ₹"+max.toLocaleString("en-IN");
+  }
+  if(/\b(cheap|cheapest|budget|affordable|low price)\b/.test(rest)){max=Math.min(max,1000);hit=true;rest=rest.replace(/\b(cheap|cheapest|budget|affordable|low price)\b/," ");txt=txt||"budget pairs under ₹1,000";}
+  if(/\b(premium|luxury|expensive|luxurious)\b/.test(rest)){min=Math.max(min,3000);hit=true;rest=rest.replace(/\b(premium|luxury|expensive|luxurious)\b/," ");txt=txt||"premium pairs ₹3,000 & above";}
+  return{min,max,txt,hit,rest};
+}
+function termScore(w,o){
+  const base=stem(w);let words=[base];
+  const g=SYN.find(g=>g.some(x=>stem(x)===base||(base.length>=4&&lev(stem(x),base)<=maxDist(base))));
+  if(g)words=[...new Set([base,...g.map(stem)])];
+  let best=0;
+  for(const x of words){
+    const syn=x!==base?.9:1;
+    if(o.t.includes(x))best=Math.max(best,1*syn);
+    else if(x.length>=3&&o.t.some(t=>t.startsWith(x)))best=Math.max(best,.95*syn);
+    else if(x.length>=3&&o.s.includes(x))best=Math.max(best,.85*syn);
+    else{const d=maxDist(x);if(d)for(const t of o.t){const l=lev(x,t);if(l<=d)best=Math.max(best,(.7-.1*l)*syn);}}
+  }
+  return best;
+}
+function runSearch(q){
+  const out={active:false,score:new Map(),related:false,fixes:[],priceTxt:""};
+  q=(q||"").trim();if(!q)return out;
+  prep();out.active=true;
+  const pr=parsePrice(q);
+  out.priceTxt=pr.hit?pr.txt:"";
+  const terms=tok(pr.rest).filter(w=>!STOP.has(w)&&w.length>1&&!/^\d+$/.test(w));
+  // spelling corrections for display
+  terms.forEach(w=>{
+    const b=stem(w);
+    const known=[...PT.values()].some(o=>o.t.includes(b)||o.t.some(t=>t.startsWith(b)))||SYN.some(g=>g.some(x=>stem(x)===b));
+    if(!known&&b.length>=4){
+      let bw=null,bd=9;VOC.forEach(v=>{const l=lev(b,v);if(l<bd){bd=l;bw=v;}});
+      if(bw&&bd<=maxDist(b))out.fixes.push([w,bw]);
+    }
+  });
+  const inPrice=p=>p[3]>=pr.min&&p[3]<=pr.max;
+  const cands=P.filter(inPrice);
+  if(!terms.length){cands.forEach(p=>out.score.set(p[0],1));return out;}
+  const rows=cands.map(p=>{const o=PT.get(p[0]);const sc=terms.map(w=>termScore(w,o));return{p,sc};});
+  let hits=rows.filter(r=>r.sc.every(x=>x>0));
+  if(!hits.length){hits=rows.filter(r=>r.sc.some(x=>x>0));out.related=hits.length>0;}
+  hits.forEach(r=>out.score.set(r.p[0],r.sc.reduce((a,b)=>a+b,0)/r.sc.length));
+  return out;
+}
+(function fillSuggest(){
+  const set=new Set();P.forEach(p=>{set.add("Kainó "+p[0]);set.add(p[2]);});
+  ["under 1000","under 2000","below 3000","between 1000 and 2999","above 3000","cheap","premium"].forEach(x=>set.add(x));
+  $("#q-list").innerHTML=[...set].map(v=>`<option value="${v.replace(/"/g,"&quot;")}"></option>`).join("");
+})();
+
+/* ===== Search ===== */
+const qi=$("#q"),qx=$("#q-x");let qt=null;
+qi.addEventListener("input",()=>{
+  qx.hidden=!qi.value;clearTimeout(qt);
+  qt=setTimeout(()=>{qs=qi.value.trim().slice(0,40);draw();},150);
+});
+qx.onclick=()=>{qi.value="";qx.hidden=true;qs="";draw();qi.focus();};
+qi.addEventListener("keydown",e=>{if(e.key==="Escape"&&qi.value)qx.click();});
+$("#sr-open").onclick=()=>{
+  $("#shop").scrollIntoView({behavior:"smooth",block:"start"});
+  setTimeout(()=>qi.focus({preventScroll:true}),450);
+};
+document.addEventListener("keydown",e=>{
+  if(e.key==="/"&&!/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)){e.preventDefault();$("#sr-open").click();}
+});
+
+/* ===== Wishlist ===== */
+const prod=n=>P.find(p=>p[0]===n);
+const thumb=p=>p.img?`<img src="${p.img}" alt="">`:shoe(p[1]);
+function syncWish(){
+  const n=W.length;$("#wl-n").textContent=n?String(n):"";
+  $("#wl-open").setAttribute("aria-label","Open wishlist ("+n+" saved)");
+  document.querySelectorAll("#grid .card").forEach(c=>{
+    const on=W.includes(c.dataset.n),b=c.querySelector("[data-wl]");
+    if(b){b.setAttribute("aria-pressed",on);b.textContent=on?"♥":"♡";b.setAttribute("aria-label",(on?"Remove from":"Add to")+" wishlist");}
+  });
+}
+function toggleWish(n){
+  const i=W.indexOf(n);
+  if(i>=0){W.splice(i,1);toast("Removed from wishlist.");}else{W.push(n);toast("Saved to your wishlist ♥");}
+  store.set("kaino-wish",W);syncWish();if(wl.open)renderWish();
+}
+const wl=$("#wl");
+function renderWish(){
+  const items=W.map(prod).filter(Boolean);
+  $("#wl-sub").textContent=items.length?items.length+(items.length>1?" pairs saved":" pair saved")+" on this device.":"";
+  $("#wl-send").hidden=!items.length;
+  $("#wl-list").innerHTML=items.length?items.map(p=>`<div class="wl-item" style="--c:${p[5]}">
+      <div class="wl-th">${thumb(p)}</div>
+      <div><b>Kainó ${p[0]}</b><small>${p[2]} · ${fm(p[3])} <s>${fm(p[4])}</s></small></div>
+      <div class="acts"><button type="button" data-view="${p[0]}">View</button><button type="button" data-rm="${p[0]}">Remove</button></div>
+    </div>`).join(""):`<div class="wl-empty">Your wishlist is empty.<br>Tap the ♡ on any pair to save it here.</div>`;
+}
+$("#wl-open").onclick=()=>{renderWish();wl.showModal?wl.showModal():wl.setAttribute("open","");};
+$("#wl-x").onclick=()=>wl.close();
+wl.addEventListener("click",e=>{
+  if(e.target===wl){wl.close();return;}
+  const rm=e.target.closest("[data-rm]"),vw=e.target.closest("[data-view]");
+  if(rm)toggleWish(rm.dataset.rm);
+  if(vw){
+    const n=vw.dataset.view;wl.close();
+    if(fc||ft){fc=0;ft=0;draw();}
+    setTimeout(()=>{const c=document.querySelector('#grid .card[data-n="'+n+'"]');if(c){c.scrollIntoView({behavior:"smooth",block:"center"});c.classList.add("flash");setTimeout(()=>c.classList.remove("flash"),1700);}},60);
+  }
+});
+$("#wl-send").onclick=()=>{
+  const items=W.map(prod).filter(Boolean);if(!items.length)return;
+  const t="Hello Kainó Footwear! These pairs are on my wishlist:\n"+items.map((p,i)=>`${i+1}. Kainó ${p[0]} – ${fm(p[3])}`).join("\n")+"\n\nPlease share availability and sizes.";
+  window.open(wa(t),"_blank","noopener,noreferrer");
+};
+
+/* ===== Image zoom ===== */
+const zm=$("#zm"),zs=$("#zm-stage"),zi=$("#zm-inner");
+let Z=1,TX=0,TY=0;const ptrs=new Map();let lastD=0,lastTap=0;
+function zApply(){
+  const w=zs.clientWidth,h=zs.clientHeight;
+  const mx=(Z-1)*w/2,my=(Z-1)*h/2;
+  TX=Math.max(-mx,Math.min(mx,TX));TY=Math.max(-my,Math.min(my,TY));
+  if(Z<=1.001){Z=1;TX=0;TY=0;}
+  zi.style.transform=`translate(${TX}px,${TY}px) scale(${Z})`;
+  zs.classList.toggle("zoomed",Z>1);
+}
+function zoomAt(nz,cx,cy){
+  nz=Math.max(1,Math.min(5,nz));
+  TX=cx-(cx-TX)*(nz/Z);TY=cy-(cy-TY)*(nz/Z);Z=nz;zApply();
+}
+const rel=e=>{const r=zs.getBoundingClientRect();return[e.clientX-r.left-r.width/2,e.clientY-r.top-r.height/2];};
+function openZoom(card){
+  const el=card.querySelector(".pic svg,.pic img");if(!el)return;
+  zi.innerHTML=el.outerHTML;
+  const im=zi.querySelector("img");if(im)im.removeAttribute("loading");
+  zs.style.setProperty("--c",getComputedStyle(card).getPropertyValue("--c"));
+  $("#zm-t").textContent="Kainó "+card.dataset.n;
+  Z=1;TX=0;TY=0;zApply();
+  zm.showModal?zm.showModal():zm.setAttribute("open","");
+}
+$("#zm-x").onclick=()=>zm.close();
+zm.addEventListener("click",e=>{if(e.target===zm)zm.close();});
+$("#zm-in").onclick=()=>zoomAt(Z*1.5,0,0);
+$("#zm-out").onclick=()=>zoomAt(Z/1.5,0,0);
+$("#zm-reset").onclick=()=>{Z=1;TX=0;TY=0;zApply();};
+zs.addEventListener("wheel",e=>{e.preventDefault();const[cx,cy]=rel(e);zoomAt(Z*(e.deltaY<0?1.2:1/1.2),cx,cy);},{passive:false});
+zs.addEventListener("pointerdown",e=>{
+  zs.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY,sx:e.clientX,sy:e.clientY});
+  if(ptrs.size===2){const[a,b]=[...ptrs.values()];lastD=Math.hypot(a.x-b.x,a.y-b.y);}
+  zs.classList.add("drag");
+});
+zs.addEventListener("pointermove",e=>{
+  const p=ptrs.get(e.pointerId);if(!p)return;
+  const dx=e.clientX-p.x,dy=e.clientY-p.y;p.x=e.clientX;p.y=e.clientY;
+  if(ptrs.size===2){
+    const[a,b]=[...ptrs.values()],d=Math.hypot(a.x-b.x,a.y-b.y);
+    if(lastD){const r=zs.getBoundingClientRect();zoomAt(Z*d/lastD,(a.x+b.x)/2-r.left-r.width/2,(a.y+b.y)/2-r.top-r.height/2);}
+    lastD=d;
+  }else if(Z>1){TX+=dx;TY+=dy;zApply();}
+});
+const endP=e=>{
+  const p=ptrs.get(e.pointerId);ptrs.delete(e.pointerId);lastD=0;
+  if(!ptrs.size)zs.classList.remove("drag");
+  if(p&&e.type==="pointerup"&&Math.hypot(e.clientX-p.sx,e.clientY-p.sy)<6){
+    const now=Date.now(),[cx,cy]=rel(e);
+    if(now-lastTap<320){Z>1?(Z=1,TX=0,TY=0,zApply()):zoomAt(2.6,cx,cy);lastTap=0;}
+    else lastTap=now;
+    if(e.pointerType==="mouse"&&Z===1)zoomAt(2.6,cx,cy);   // single click zooms in with a mouse
+  }
+};
+zs.addEventListener("pointerup",endP);zs.addEventListener("pointercancel",endP);
+
+syncWish();
 
 /* Theme Toggle */
 const applyTheme=dark=>{
